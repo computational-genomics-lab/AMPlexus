@@ -1,4 +1,10 @@
-"""Gate 2: verify B2 LanguageExpert and AMPlexus forward produce correct shapes."""
+"""Gate 2: verify B2 LanguageExpert and AMPlexus forward produce correct shapes.
+
+NOTE: this check FAILS against the original frozen ESM-2 cache, which
+truncates at 62 residues (tokenizer max_length=64 minus BOS/EOS). That
+failure is the documented defect -- see docs/RESULTS_FROZEN.md,
+CORRECTION 2026-09-03. It PASSES against esm2_merged_fulllen.pt.
+"""
 import sys
 sys.path.insert(0, '/home/sutripa/AMP_peptide_testing_model/amplexus')
 

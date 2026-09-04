@@ -1,0 +1,19 @@
+# Large binaries — never commit
+*.pt
+*.pth
+*.zip
+*.tar.gz
+__pycache__/
+*.pyc
+.DS_Store
+
+# Licensed source records — retrieval scripts and counts are published instead.
+# DRAMP 4.0, DBAASP v3 and APD6 each carry their own licence and may not be
+# redistributed. See docs/DATA_AVAILABILITY.md.
+data/corpus_sequences/
+*.fasta
+!data/benchmark_leaks/*.fasta
+
+# Working scratch
+_archive/
+_scratch/

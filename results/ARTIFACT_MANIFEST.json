@@ -1,0 +1,111 @@
+{
+  "date": "2026-08-21",
+  "artifacts": [
+    {
+      "path": "test_sets/gabere_noble_2017.fasta",
+      "bytes": 692217,
+      "sha256": "85b3121d4f6f638dd139faf5e2a79a96b322ef8c35bdfeab1ec666cdbfb1bff8"
+    },
+    {
+      "path": "test_sets/gabere_clean.fasta",
+      "bytes": 635924,
+      "sha256": "4702146f813caff82648065c20041fd01978a227efa47a2aa079a99d005852f6"
+    },
+    {
+      "path": "test_sets/gabere_leaked_exact.txt",
+      "bytes": 36610,
+      "sha256": "46bdc4c5d093ff0edcabd96cd9f30b85eca174f733c9bf31626a95e03a8fb8d9"
+    },
+    {
+      "path": "test_sets/gabere_label_conflicts.txt",
+      "bytes": 1560,
+      "sha256": "e82eaeb8067f6a5a5749d5b60f1b5e3625f46a63e277bf8f726b0f16d312e5e5"
+    },
+    {
+      "path": "test_sets/gabere_clean_matched_train_only.fasta",
+      "bytes": 316991,
+      "sha256": "340a417b73f867fb85a307e441efe148cddca728426d1445b973dc936c23fd2d"
+    },
+    {
+      "path": "test_sets/gabere_clean_novel_train_only.fasta",
+      "bytes": 318933,
+      "sha256": "f2e4c90e0b3e60e82426055a4643455e405c71f5654315b95a03cb4849c2d48d"
+    },
+    {
+      "path": "test_sets/gabere_clean_matched_unified_pool.fasta",
+      "bytes": 336465,
+      "sha256": "560eda46c6915b195d9c7aaa27ff0c8fca38273ae46df0d5077b7f716c478507"
+    },
+    {
+      "path": "test_sets/gabere_clean_novel_unified_pool.fasta",
+      "bytes": 299459,
+      "sha256": "69ddcb2919ad01ce1c09d83df1dac64be9930fedf11375375eb0599776e69d86"
+    },
+    {
+      "path": "unified/train.csv",
+      "bytes": 509335,
+      "sha256": "666117b28a80036cc34df733c347392ee2213cf7da3f54d11e1f9a8cb2256d8f"
+    },
+    {
+      "path": "unified/val.csv",
+      "bytes": 104983,
+      "sha256": "56b84e00c38d26a9347136048628a3440577deb5832d793dcc70c7ff52264678"
+    },
+    {
+      "path": "unified/test.csv",
+      "bytes": 113597,
+      "sha256": "d168da722acbb37bc52fea372a5a9dee558b0c8310e6e9721dede8bae63b7fe4"
+    },
+    {
+      "path": "unified/amplexus_training_unified.csv",
+      "bytes": 727861,
+      "sha256": "a72e2433562697cedd205b4186b3018d56cbb828edd6cde4386784dfc8491ef3"
+    },
+    {
+      "path": "amplexus/checkpoints/best_model_b2.pt.LOCKED",
+      "bytes": 3226204,
+      "sha256": "043c138552130c4712adeca6a6ba0e9603ee0daaf6d2b5a1b93805463eb11ba5"
+    },
+    {
+      "path": "amplexus/data/esm2_residue_cache.pt",
+      "bytes": 2867941861,
+      "sha256": "fba84329b2116e647f131001ec36a286d861e52528fc0916ade564cd33a25630"
+    },
+    {
+      "path": "amplexus/data/esm2_residue_cache_generated.pt",
+      "bytes": 700207791,
+      "sha256": "c0c496753bcf1acd9063623e65a8b767541b8d6c459fdbafe9601d6766b2fda2"
+    },
+    {
+      "path": "GABERE_LEAK_AUDIT.json",
+      "bytes": 2057,
+      "sha256": "ae5dad20ac7d94407b5123332b1969cbf654247e28d96dad849074d6d3d6d994"
+    },
+    {
+      "path": "GABERE_LABEL_AUDIT.json",
+      "bytes": 500,
+      "sha256": "3610ed301637974517af293c8934b6bee20b057627c16439b9249d92b1c66210"
+    },
+    {
+      "path": "GABERE_STRATA_CLEAN.json",
+      "bytes": 340,
+      "sha256": "8e3d2a825ca4f10f8d151c92009c0e3ce02ba2b2509fc120172aa104cdcacf7f"
+    },
+    {
+      "path": "results/ablation_b2_ci_CLEAN_trainonly.json",
+      "bytes": 1517,
+      "sha256": "05c659f2eee2acc79cc56c5a91167c551e7f6c70dd522bfbc3bf36fd31243f90"
+    },
+    {
+      "path": "results/ablation_b2_ci_CLEAN_unifiedpool.json",
+      "bytes": 1515,
+      "sha256": "b8c6520af10ea6fd344be9fafcaa69ee148824cdb0dd1c76fcb2ab4790bf72af"
+    },
+    {
+      "path": "results/threshold_calibration.json",
+      "bytes": 2150,
+      "sha256": "b966a99ac7294201701ce41c2b9cd98001399e122fd0f08bea36a35aab79a485"
+    }
+  ],
+  "missing": []
+}

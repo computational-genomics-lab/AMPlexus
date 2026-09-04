@@ -1,0 +1,59 @@
+============================================================
+  AMPlexus — Tier 1 AMP+ Pool Merger
+============================================================
+
+── 1. Input file check ──────────────────────────────────
+   ✅  DRAMP 4.0    :  10,868 sequences  (processed/dramp_amp_positives_raw.fasta)
+   ✅  APD6         :   3,307 sequences  (apd6/apd6_natural.fasta)
+   ✅  DBAASP v3    :   9,010 sequences  (dbaasp/dbaasp_amp_sequences.fasta)
+
+── 2. Parsing and merging ───────────────────────────────
+   DRAMP 4.0    : 10,868 valid  (   0 filtered — non-std AA / length)
+   APD6         :  3,283 valid  (  24 filtered — non-std AA / length)
+   DBAASP v3    :  9,010 valid  (   0 filtered — non-std AA / length)
+
+   Total before exact dedup : 23,161
+
+── 3. Exact sequence deduplication ──────────────────────
+   Unique sequences         : 17,175
+   Exact duplicates removed : 5,986
+     DRAMP 4.0     : 0 dupes absorbed
+     APD6          : 2,054 dupes absorbed
+     DBAASP v3     : 3,932 dupes absorbed
+
+── 4. Writing merged FASTA → processed/all_amp_positives_raw.fasta ──
+   Written : 17,175 sequences
+
+── 5. Running CD-HIT at 90% identity ──────────────────
+   Command : cd-hit -i processed/all_amp_positives_raw.fasta -o processed/all_amp_positives_dedup90.fasta -c 0.9 -n 5 -M 4000 -T 4 -d 0
+
+
+── 6. Final AMP+ pool stats ─────────────────────────────
+   Before CD-HIT  : 17,175
+   After CD-HIT   : 8,567
+   Removed        : 8,608  (50.1% near-duplicates)
+   Kept           : 49.9%
+
+   Mean length    : 28.8 aa
+   Length range   : 11–149 aa
+
+        5–10 aa │                                   │     0
+       11–20 aa │███████████████████████████████████│  4332
+       21–30 aa │██████████████                     │  1764
+       31–50 aa │██████████                         │  1344
+      51–100 aa │████████                           │  1038
+     101–150 aa │                                   │    89
+
+── 7. Output files ──────────────────────────────────────
+   processed/all_amp_positives_raw.fasta
+     → merged raw pool (17,175 sequences)
+   processed/all_amp_positives_dedup90.fasta
+     → FINAL AMP+ training input (8,567 sequences)  ✅
+
+── 8. Next steps ────────────────────────────────────────
+   AMP+ head input  : processed/all_amp_positives_dedup90.fasta  ✅ DONE
+   Hemolytic set    : combine dbaasp_hemolytic_labeled.csv
+                      + Hemolytik 2.0 + HemoPI  ← NEXT
+   CPP set          : CPPsite 3.0               ← NEXT
+   Negatives        : UniProt SwissProt          ← NEXT
+============================================================

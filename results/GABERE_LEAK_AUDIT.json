@@ -1,0 +1,97 @@
+{
+  "sources": {
+    "amplexus_v1_unified": {
+      "n": 18913,
+      "gabere_overlap": 1140,
+      "pct_of_gabere": 8.28
+    },
+    "dbaasp_mic32": {
+      "n": 7126,
+      "gabere_overlap": 547,
+      "pct_of_gabere": 3.97
+    },
+    "amplexus_training_b3gen.csv": {
+      "n": 22613,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "amplexus_training_unified.csv": {
+      "n": 18913,
+      "gabere_overlap": 1140,
+      "pct_of_gabere": 8.28
+    },
+    "amplexus_training_unified.fasta": {
+      "n": 18913,
+      "gabere_overlap": 1140,
+      "pct_of_gabere": 8.28
+    },
+    "amplexus_training_unified_backup.csv": {
+      "n": 17786,
+      "gabere_overlap": 1090,
+      "pct_of_gabere": 7.92
+    },
+    "amplexus_training_unified_v3.csv": {
+      "n": 18913,
+      "gabere_overlap": 1140,
+      "pct_of_gabere": 8.28
+    },
+    "test.csv": {
+      "n": 2792,
+      "gabere_overlap": 173,
+      "pct_of_gabere": 1.26
+    },
+    "test_v3.csv": {
+      "n": 2792,
+      "gabere_overlap": 173,
+      "pct_of_gabere": 1.26
+    },
+    "train.csv": {
+      "n": 13478,
+      "gabere_overlap": 803,
+      "pct_of_gabere": 5.83
+    },
+    "train_v3.csv": {
+      "n": 13478,
+      "gabere_overlap": 803,
+      "pct_of_gabere": 5.83
+    },
+    "val.csv": {
+      "n": 2643,
+      "gabere_overlap": 164,
+      "pct_of_gabere": 1.19
+    },
+    "val_v3.csv": {
+      "n": 2643,
+      "gabere_overlap": 164,
+      "pct_of_gabere": 1.19
+    },
+    "val_v3_matched.csv": {
+      "n": 1998,
+      "gabere_overlap": 140,
+      "pct_of_gabere": 1.02
+    },
+    "val_v3_novel.csv": {
+      "n": 645,
+      "gabere_overlap": 24,
+      "pct_of_gabere": 0.17
+    },
+    "val_v3_stratified.csv": {
+      "n": 2643,
+      "gabere_overlap": 164,
+      "pct_of_gabere": 1.19
+    },
+    "esm2_frozen_cache": {
+      "n": 39709,
+      "gabere_overlap": 13769,
+      "pct_of_gabere": 100.0
+    }
+  },
+  "leaked_label_counts": {
+    "1": 949,
+    "-1": 134,
+    "0": 57
+  },
+  "leaked_gabere_positive_headers": 1260,
+  "gabere_total": 13769,
+  "leak_total": 1260
+}

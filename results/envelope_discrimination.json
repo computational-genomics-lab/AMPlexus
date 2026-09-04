@@ -1,0 +1,14 @@
+{
+  "b2_median_gen": 0.83525,
+  "b2_median_env": 0.7938,
+  "ampep_median_gen": 0.36739583333333337,
+  "ampep_median_env": 0.3791666666666666,
+  "ampep_auroc_gen_vs_env": {
+    "auroc": 0.4698840000000001,
+    "ci95": [
+      0.43315624999999996,
+      0.5064987
+    ]
+  },
+  "verdict": "NON-INFORMATIVE \u2014 adds nothing beyond the biophysical constraints"
+}

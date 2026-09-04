@@ -1,0 +1,12 @@
+{
+  "pool": 626,
+  "old_consensus": 89,
+  "new_consensus": 78,
+  "hemo_threshold": 0.14,
+  "columns": {
+    "amp": "b2_amp_prob_f4",
+    "ampep": "ampep_prob",
+    "unc": "b2_amp_unc_f4",
+    "hemo": "b2_hemo_prob_f4"
+  }
+}

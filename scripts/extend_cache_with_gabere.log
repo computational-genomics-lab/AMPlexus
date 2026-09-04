@@ -1,0 +1,47 @@
+nohup: ignoring input
+2026-06-23 10:39:56.663043: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-06-23 10:39:56.704520: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-06-23 10:39:57.330689: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+Some weights of EsmModel were not initialized from the model checkpoint at facebook/esm2_t33_650M_UR50D and are newly initialized: ['esm.pooler.dense.bias', 'esm.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Loading existing cache...
+  existing entries: 18,913
+  new sequences to add: 12,629
+Loading ESM-2 650M...
+       8/12629  (5.1 seq/s, ETA 41.6 min)
+     408/12629  (11.6 seq/s, ETA 17.6 min)
+     808/12629  (11.9 seq/s, ETA 16.5 min)
+    1208/12629  (11.8 seq/s, ETA 16.1 min)
+    1608/12629  (11.8 seq/s, ETA 15.5 min)
+    2008/12629  (11.9 seq/s, ETA 14.9 min)
+    2408/12629  (11.9 seq/s, ETA 14.4 min)
+    2808/12629  (11.9 seq/s, ETA 13.8 min)
+    3208/12629  (11.9 seq/s, ETA 13.2 min)
+    3608/12629  (11.9 seq/s, ETA 12.6 min)
+    4008/12629  (12.0 seq/s, ETA 12.0 min)
+    4408/12629  (11.9 seq/s, ETA 11.5 min)
+    4808/12629  (12.0 seq/s, ETA 10.9 min)
+    5208/12629  (12.0 seq/s, ETA 10.3 min)
+    5608/12629  (12.0 seq/s, ETA 9.8 min)
+    6008/12629  (12.0 seq/s, ETA 9.2 min)
+    6408/12629  (12.0 seq/s, ETA 8.6 min)
+    6808/12629  (12.0 seq/s, ETA 8.1 min)
+    7208/12629  (12.0 seq/s, ETA 7.5 min)
+    7608/12629  (12.0 seq/s, ETA 7.0 min)
+    8008/12629  (11.9 seq/s, ETA 6.5 min)
+    8408/12629  (11.9 seq/s, ETA 5.9 min)
+    8808/12629  (11.9 seq/s, ETA 5.3 min)
+    9208/12629  (11.9 seq/s, ETA 4.8 min)
+    9608/12629  (11.9 seq/s, ETA 4.2 min)
+   10008/12629  (11.9 seq/s, ETA 3.7 min)
+   10408/12629  (11.9 seq/s, ETA 3.1 min)
+   10808/12629  (11.9 seq/s, ETA 2.5 min)
+   11208/12629  (11.9 seq/s, ETA 2.0 min)
+   11608/12629  (11.9 seq/s, ETA 1.4 min)
+   12008/12629  (11.9 seq/s, ETA 0.9 min)
+   12408/12629  (11.9 seq/s, ETA 0.3 min)
+
+Saving updated cache to /home/sutripa/AMP_peptide_testing_model/amplexus/data/esm2_residue_cache.pt
+  size: 2.45 GB  entries: 31,542
+  total time: 17.7 min

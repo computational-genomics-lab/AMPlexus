@@ -1,0 +1,12 @@
+{
+  "n": 22210,
+  "clusters": 18944,
+  "singletons": 17492,
+  "max_cluster": 54,
+  "effective_n_by_src": {
+    "amplexus_v1": 15743.046474280696,
+    "cpp_neg_tiered": 1028.587837744077,
+    "dbaasp_inactive_hardneg": 1163.3331449631319,
+    "dbaasp_mic32": 4275.032543012095
+  }
+}

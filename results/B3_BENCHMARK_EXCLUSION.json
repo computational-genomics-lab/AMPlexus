@@ -1,0 +1,23 @@
+{
+  "gabere_noble_2017": {
+    "benchmark_n": 13769,
+    "overlap": 0,
+    "amp_pos": 0,
+    "amp_neg": 0,
+    "cpp_pos": 0,
+    "cpp_neg": 0
+  },
+  "cpp924": {
+    "benchmark_n": 922,
+    "overlap": 403,
+    "amp_pos": 153,
+    "amp_neg": 1,
+    "cpp_pos": 241,
+    "cpp_neg": 3
+  },
+  "totals": {
+    "in": 22613,
+    "removed": 403,
+    "out": 22210
+  }
+}

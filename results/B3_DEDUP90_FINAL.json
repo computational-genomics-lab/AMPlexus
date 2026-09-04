@@ -1,0 +1,13 @@
+{
+  "corpus_in": 22210,
+  "clusters": 18944,
+  "out": 19132,
+  "cdhit_l": 4,
+  "short_seqs_recovered": 1125,
+  "by_source": {
+    "amplexus_v1": 14454,
+    "dbaasp_mic32": 4136,
+    "dbaasp_inactive_hardneg": 328,
+    "cpp_neg_tiered": 214
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "train.csv": {
+    "overlap": 803,
+    "gab_pos": 803,
+    "gab_neg": 0,
+    "unresolved": 0
+  },
+  "val.csv": {
+    "overlap": 164,
+    "gab_pos": 164,
+    "gab_neg": 0,
+    "unresolved": 0
+  },
+  "test.csv": {
+    "overlap": 173,
+    "gab_pos": 173,
+    "gab_neg": 0,
+    "unresolved": 0
+  },
+  "unified(all)": {
+    "overlap": 1140,
+    "gab_pos": 1140,
+    "gab_neg": 0,
+    "unresolved": 0
+  },
+  "hard_label_conflicts": 57,
+  "gabere_total": 13769,
+  "gabere_pos": 2097,
+  "gabere_neg": 0
+}

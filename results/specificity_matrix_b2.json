@@ -1,0 +1,67 @@
+{
+  "train_AMP_positives": {
+    "n": 500,
+    "amp_median": 0.9598,
+    "amp_mean": 0.8773658000000001,
+    "amp_q25": 0.872375,
+    "amp_q75": 0.9909,
+    "frac_gt_0.8": 0.824,
+    "mean_charge": 3.9232000000000005,
+    "mean_muH": 0.9580287543687648
+  },
+  "train_AMP_negatives": {
+    "n": 6062,
+    "amp_median": 0.0008,
+    "amp_mean": 0.0884782909930716,
+    "amp_q25": 0.0001,
+    "amp_q75": 0.0629,
+    "frac_gt_0.8": 0.03513691850874299,
+    "mean_charge": 2.3867700428901357,
+    "mean_muH": 0.4727244745220474
+  },
+  "train_CPP_negatives": {
+    "n": 500,
+    "amp_median": 0.0008,
+    "amp_mean": 0.089033,
+    "amp_q25": 0.0001,
+    "amp_q75": 0.05475,
+    "frac_gt_0.8": 0.042,
+    "mean_charge": 2.348,
+    "mean_muH": 0.47759323939091564
+  },
+  "random_background": {
+    "n": 500,
+    "amp_median": 0.22715000000000002,
+    "amp_mean": 0.34509900000000004,
+    "amp_q25": 0.1211,
+    "amp_q75": 0.563875,
+    "frac_gt_0.8": 0.104,
+    "mean_charge": -0.22820000000000004,
+    "mean_muH": 0.6137589441991189
+  },
+  "random_envelope": {
+    "n": 500,
+    "amp_median": 0.7938,
+    "amp_mean": 0.7582544,
+    "amp_q25": 0.69965,
+    "amp_q75": 0.865575,
+    "frac_gt_0.8": 0.484,
+    "mean_charge": 5.485600000000001,
+    "mean_muH": 1.169769054972252
+  },
+  "generation_pool": {
+    "n": 500,
+    "amp_median": 0.83525,
+    "amp_mean": 0.7613612000000001,
+    "amp_q25": 0.721475,
+    "amp_q75": 0.9015,
+    "frac_gt_0.8": 0.608,
+    "mean_charge": 5.0934,
+    "mean_muH": 1.150994490138864
+  },
+  "readings": {
+    "reading1_specificity": false,
+    "reading2_vs_background": true,
+    "reading2_vs_envelope": true
+  }
+}

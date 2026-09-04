@@ -1,0 +1,70 @@
+nohup: ignoring input
+2026-06-19 16:04:27.436917: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-06-19 16:04:27.477189: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-06-19 16:04:28.096963: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+Some weights of EsmModel were not initialized from the model checkpoint at facebook/esm2_t33_650M_UR50D and are newly initialized: ['esm.pooler.dense.bias', 'esm.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Loading facebook/esm2_t33_650M_UR50D (frozen, eval mode)...
+  params: 652,353,941
+Unique sequences across train+val+test: 18,913
+       8/18913  (0.2 seq/s, ETA 315.1 min)
+     408/18913  (0.4 seq/s, ETA 308.4 min)
+     808/18913  (0.3 seq/s, ETA 301.8 min)
+    1208/18913  (0.3 seq/s, ETA 295.1 min)
+    1608/18913  (0.3 seq/s, ETA 288.4 min)
+    2008/18913  (0.3 seq/s, ETA 281.8 min)
+    2408/18913  (0.3 seq/s, ETA 275.1 min)
+    2808/18913  (0.3 seq/s, ETA 268.4 min)
+    3208/18913  (0.3 seq/s, ETA 261.8 min)
+    3608/18913  (0.3 seq/s, ETA 255.1 min)
+    4008/18913  (0.3 seq/s, ETA 248.4 min)
+    4408/18913  (0.3 seq/s, ETA 241.8 min)
+    4808/18913  (0.3 seq/s, ETA 235.1 min)
+    5208/18913  (0.3 seq/s, ETA 228.4 min)
+    5608/18913  (0.3 seq/s, ETA 221.8 min)
+    6008/18913  (0.3 seq/s, ETA 215.1 min)
+    6408/18913  (0.3 seq/s, ETA 208.4 min)
+    6808/18913  (0.3 seq/s, ETA 201.8 min)
+    7208/18913  (0.3 seq/s, ETA 195.1 min)
+    7608/18913  (0.3 seq/s, ETA 188.4 min)
+    8008/18913  (0.3 seq/s, ETA 181.8 min)
+    8408/18913  (0.3 seq/s, ETA 175.1 min)
+    8808/18913  (0.3 seq/s, ETA 168.4 min)
+    9208/18913  (0.3 seq/s, ETA 161.8 min)
+    9608/18913  (0.3 seq/s, ETA 155.1 min)
+   10008/18913  (0.3 seq/s, ETA 148.4 min)
+   10408/18913  (0.3 seq/s, ETA 141.8 min)
+   10808/18913  (0.3 seq/s, ETA 135.1 min)
+   11208/18913  (0.3 seq/s, ETA 128.4 min)
+   11608/18913  (0.3 seq/s, ETA 121.8 min)
+   12008/18913  (0.3 seq/s, ETA 115.1 min)
+   12408/18913  (0.3 seq/s, ETA 108.4 min)
+   12808/18913  (0.3 seq/s, ETA 101.8 min)
+   13208/18913  (0.3 seq/s, ETA 95.1 min)
+   13608/18913  (0.3 seq/s, ETA 88.4 min)
+   14008/18913  (0.3 seq/s, ETA 81.8 min)
+   14408/18913  (0.3 seq/s, ETA 75.1 min)
+   14808/18913  (0.3 seq/s, ETA 68.4 min)
+   15208/18913  (0.3 seq/s, ETA 61.8 min)
+   15608/18913  (0.3 seq/s, ETA 55.1 min)
+   16008/18913  (0.3 seq/s, ETA 48.4 min)
+   16408/18913  (0.3 seq/s, ETA 41.8 min)
+   16808/18913  (0.3 seq/s, ETA 35.1 min)
+   17208/18913  (0.3 seq/s, ETA 28.4 min)
+   17608/18913  (0.3 seq/s, ETA 21.8 min)
+   18008/18913  (0.3 seq/s, ETA 15.1 min)
+   18408/18913  (0.3 seq/s, ETA 8.4 min)
+   18808/18913  (0.3 seq/s, ETA 1.8 min)
+
+Saving cache to /home/sutripa/AMP_peptide_testing_model/amplexus/data/esm2_residue_cache.pt
+  size: 1.48 GB
+  entries: 18,913
+  total time: 962.3 min
+
+--- Verification gate 1: reload and shape check ---
+Sample sequence: AAAAAAAAAA
+  shape: (10, 1280)  (expected [10, 1280])
+  dtype: torch.float16  (expected torch.float16)
+
+✓ Cache built and verified.

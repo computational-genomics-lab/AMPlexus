@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""
+rerank_candidates.py — post-hoc reranker for amr_candidates_all_scored.csv
+
+Fixes the circularity in the composite score. Diagnostics showed:
+  - b2_amp_prob median 0.99, range 0.91-1.00: INERT (all candidates constructed
+    to satisfy the same biophysical gates the scorer reads; scorer trivially
+    agrees they are AMPs)
+  - instability: all < 40 by construction, near-constant stability multiplier
+  - hemo: median 0.20, real spread 0.04-0.44 -> USE
+  - CPP:  median 0.42, real spread 0.006-0.90 -> USE  (indep of hemo, r=-0.43)
+  - uncertainty: r=-0.66 with hemo -> REDUNDANT with hemo, don't stack
+
+Strategy:
+  1. Hard filter to the STRICT band (hemo<0.15, CPP>0.5, unc<0.08).
+     ~52 candidates from the confirmed diagnostic.
+  2. Rank by discriminating composite: (1-hemo) * CPP * (1-unc/0.15).
+     Uncertainty enters as a mild tiebreaker only, capped so it can't
+     dominate.
+  3. Cluster survivors at 60% sequence identity (Levenshtein-based, cheap
+     for <200 sequences) so we don't pick 10 near-duplicates.
+  4. Pick 1 representative per cluster, up to 10 total, prioritizing the
+     top-scoring member of each cluster.
+
+Usage:
+  python3 rerank_candidates.py \\
+      --scored results/amr_candidates_all_scored.csv \\
+      --out    results/amr_candidates_reranked_top10.csv
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+
+def edit_distance(a: str, b: str) -> int:
+    """Levenshtein distance. O(len(a)*len(b)) — fine for peptides up to ~30 AA."""
+    if len(a) < len(b):
+        a, b = b, a
+    if not b:
+        return len(a)
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        curr = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            ins = curr[j - 1] + 1
+            dele = prev[j] + 1
+            sub = prev[j - 1] + (0 if ca == cb else 1)
+            curr[j] = min(ins, dele, sub)
+        prev = curr
+    return prev[-1]
+
+
+def similarity(a: str, b: str) -> float:
+    """1 - normalized edit distance. Length-normalized to the longer seq."""
+    if not a and not b:
+        return 1.0
+    d = edit_distance(a, b)
+    return 1.0 - d / max(len(a), len(b))
+
+
+def greedy_cluster(seqs: list, threshold: float = 0.60) -> list:
+    """Assign each sequence a cluster id. Greedy: first seq starts cluster 0,
+    each subsequent seq joins the earliest cluster where similarity > threshold,
+    else starts a new cluster.
+
+    Returns list of cluster ids aligned with `seqs`.
+    """
+    reps = []            # one representative per cluster (the first member)
+    cluster_ids = []
+    for s in seqs:
+        assigned = None
+        for cid, rep in enumerate(reps):
+            if similarity(s, rep) >= threshold:
+                assigned = cid
+                break
+        if assigned is None:
+            assigned = len(reps)
+            reps.append(s)
+        cluster_ids.append(assigned)
+    return cluster_ids
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--scored", type=Path,
+                    default=Path("results/amr_candidates_all_scored.csv"))
+    ap.add_argument("--out", type=Path,
+                    default=Path("results/amr_candidates_reranked_top10.csv"))
+    ap.add_argument("--out_pool", type=Path,
+                    default=Path("results/amr_candidates_reranked_strict_pool.csv"),
+                    help="Full strict-band pool, ranked, before clustering.")
+    ap.add_argument("--hemo_max", type=float, default=0.15)
+    ap.add_argument("--cpp_min",  type=float, default=0.50)
+    ap.add_argument("--unc_max",  type=float, default=0.08)
+    ap.add_argument("--sim_thresh", type=float, default=0.60,
+                    help="Sequences with >=X identity share a cluster.")
+    ap.add_argument("--top_n", type=int, default=10)
+    args = ap.parse_args()
+
+    if not args.scored.exists():
+        ap.error(f"scored CSV not found: {args.scored}")
+
+    df = pd.read_csv(args.scored)
+    n_total = len(df)
+
+    # ----- Hard filter to strict band -----
+    strict = df[(df.b2_hemo_prob <  args.hemo_max)
+              & (df.b2_cpp_prob  >  args.cpp_min)
+              & (df.b2_amp_unc   <  args.unc_max)].copy()
+    print(f"[filter] {len(strict)} / {n_total} candidates pass strict band "
+          f"(hemo<{args.hemo_max}, CPP>{args.cpp_min}, unc<{args.unc_max})")
+
+    if len(strict) < args.top_n:
+        print(f"[warn] strict pool ({len(strict)}) smaller than top_n ({args.top_n}). "
+              f"Loosen thresholds or pick all of strict.", file=sys.stderr)
+
+    # ----- Discriminating composite -----
+    # 1 - hemo:  higher = safer
+    # CPP:       higher = more penetrant
+    # 1 - unc/hemo_max_soft:  mild tiebreak, capped so it can't dominate
+    unc_cap = 0.15   # anything <=0.15 gets equal treatment
+    strict["rerank_score"] = (
+        (1.0 - strict["b2_hemo_prob"])
+        * strict["b2_cpp_prob"]
+        * (1.0 - (strict["b2_amp_unc"] / unc_cap).clip(0, 1) * 0.3)
+    )
+    strict = strict.sort_values("rerank_score", ascending=False).reset_index(drop=True)
+    strict.to_csv(args.out_pool, index=False)
+    print(f"[out]    strict pool (ranked): {args.out_pool}  ({len(strict)} rows)")
+
+    # ----- Diversity clustering -----
+    seqs = strict["sequence"].tolist()
+    cluster_ids = greedy_cluster(seqs, threshold=args.sim_thresh)
+    strict["cluster_id"] = cluster_ids
+    n_clusters = max(cluster_ids) + 1 if cluster_ids else 0
+    print(f"[clust]  {n_clusters} clusters at {args.sim_thresh:.0%} identity")
+
+    # ----- Pick top representative per cluster, up to top_n -----
+    picked = []
+    seen_clusters = set()
+    for _, row in strict.iterrows():
+        cid = row["cluster_id"]
+        if cid in seen_clusters:
+            continue
+        seen_clusters.add(cid)
+        picked.append(row)
+        if len(picked) >= args.top_n:
+            break
+
+    top = pd.DataFrame(picked).reset_index(drop=True)
+    top.to_csv(args.out, index=False)
+
+    # ----- Print the shortlist -----
+    print()
+    print(f"[out]    top {len(top)} (diverse): {args.out}")
+    print()
+    print("=== SHORTLIST ===")
+    show = top[["id", "sequence", "length", "charge", "instability",
+                "b2_hemo_prob", "b2_cpp_prob", "b2_amp_unc",
+                "rerank_score", "cluster_id"]]
+    print(show.to_string(index=False))
+
+    if len(top) < args.top_n:
+        print(f"\n[note] only {len(top)} distinct sequence clusters in strict band. "
+              f"Loosen --sim_thresh, --hemo_max, or --cpp_min if more needed.",
+              file=sys.stderr)
+
+    print(f"\n[next] hand-review the shortlist for obvious artifacts, then run")
+    print(f"       PeptiVerse on this list for solubility + half-life confirmation.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

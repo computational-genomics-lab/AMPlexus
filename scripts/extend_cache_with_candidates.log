@@ -1,0 +1,34 @@
+nohup: ignoring input
+2026-06-29 16:56:46.790540: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-06-29 16:56:46.831756: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-06-29 16:56:47.577601: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+Some weights of EsmModel were not initialized from the model checkpoint at facebook/esm2_t33_650M_UR50D and are newly initialized: ['esm.pooler.dense.bias', 'esm.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Loading existing cache...
+  existing entries: 31,542
+  new sequences to add: 7,541
+Loading ESM-2 650M...
+       8/7541  (0.2 seq/s, ETA 125.5 min)
+     408/7541  (0.3 seq/s, ETA 118.9 min)
+     808/7541  (0.3 seq/s, ETA 112.2 min)
+    1208/7541  (0.3 seq/s, ETA 105.5 min)
+    1608/7541  (0.4 seq/s, ETA 98.9 min)
+    2008/7541  (0.4 seq/s, ETA 92.2 min)
+    2408/7541  (0.4 seq/s, ETA 85.5 min)
+    2808/7541  (0.4 seq/s, ETA 78.9 min)
+    3208/7541  (0.4 seq/s, ETA 72.2 min)
+    3608/7541  (0.4 seq/s, ETA 65.5 min)
+    4008/7541  (0.3 seq/s, ETA 58.9 min)
+    4408/7541  (0.3 seq/s, ETA 52.2 min)
+    4808/7541  (0.3 seq/s, ETA 45.5 min)
+    5208/7541  (0.2 seq/s, ETA 38.9 min)
+    5608/7541  (0.2 seq/s, ETA 32.2 min)
+    6008/7541  (0.2 seq/s, ETA 25.6 min)
+    6408/7541  (0.2 seq/s, ETA 18.9 min)
+    6808/7541  (0.2 seq/s, ETA 12.2 min)
+    7208/7541  (0.2 seq/s, ETA 5.5 min)
+
+Saving updated cache to /home/sutripa/AMP_peptide_testing_model/amplexus/data/esm2_residue_cache.pt
+  size: 2.82 GB  entries: 39,083
+  total time: 667.1 min

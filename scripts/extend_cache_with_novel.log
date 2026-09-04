@@ -1,0 +1,19 @@
+nohup: ignoring input
+2026-06-30 18:05:13.102822: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-06-30 18:05:13.158042: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-06-30 18:05:14.470673: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/home/sutripa/miniconda3/envs/amplexus/lib/python3.8/site-packages/google/api_core/_python_version_support.py:246: FutureWarning: You are using a non-supported Python version (3.8.20). Google will not post any further updates to google.api_core supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.10, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+Some weights of EsmModel were not initialized from the model checkpoint at facebook/esm2_t33_650M_UR50D and are newly initialized: ['esm.pooler.dense.bias', 'esm.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Loading existing cache...
+  existing entries: 39,083
+  new sequences to add: 626
+Loading ESM-2 650M...
+       8/626  (0.1 seq/s, ETA 10.3 min)
+     408/626  (0.1 seq/s, ETA 3.6 min)
+
+Saving updated cache to /home/sutripa/AMP_peptide_testing_model/amplexus/data/esm2_residue_cache.pt
+  size: 2.87 GB  entries: 39,709
+  total time: 81.8 min

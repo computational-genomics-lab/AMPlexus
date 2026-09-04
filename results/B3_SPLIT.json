@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "n": 22210,
+  "counts": {
+    "train": 15583,
+    "val": 3273,
+    "test": 3354,
+    "val_matched": 2916,
+    "val_novel": 357
+  },
+  "strata": {
+    "val": {
+      "matched": 2916,
+      "novel": 357
+    },
+    "test": {
+      "matched": 2990,
+      "novel": 364
+    }
+  }
+}

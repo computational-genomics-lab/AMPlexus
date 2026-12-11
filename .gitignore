@@ -22,3 +22,8 @@ __pycache__/
 *.pyc
 *.bak*
 *.pid
+/fix_branch_before_pr.py
+/stage_for_github.py
+/paper_inventory.py
+/resolve_open_items.py
+/extract_true_datasets.py

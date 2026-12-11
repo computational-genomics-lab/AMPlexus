@@ -367,8 +367,8 @@ The head is demoted from synthesis gate to **reported covariate**. HemoPI-2 is u
 | 1 | `merge_amp_pool.py` + `cd-hit -c 0.90 -n 5 -l 4` | `all_amp_positives_dedup90.fasta` — 8,567 |
 | 2 | `merge_cppsite3.py` | `cppsite3_dedup90.fasta` — 1,346 |
 | 3 | `download_uniprot_negatives.py` → `clean_negatives.py` | `uniprot_negatives_final.csv` — 8,495 |
-| 4 | *(haemolysis merge, HC50 < 100 µM rule)* | `hemolytic_dedup90.csv` — 2,221 |
-| 5 | `build_unified_dataset.py` | `amplexus_training_unified.csv` — ~17,000 |
+| 4 | `parse_hemolytik2.py` → `merge_hemolytic_sets.py` (HC50 < 100 µM rule) | `hemolytic_dedup90.csv` — 2,221 |
+| 5 | `build_unified_dataset.py` | `amplexus_training_unified.csv` — **18,913** (see Build lineage below) |
 | 6 | **`exclude_benchmarks.py`** | Removes Gabere + CPP924 leakage — **do not skip** |
 | 7 | `cd-hit -c 0.40 -n 2 -l 4` → `split_40pct_identity.py` | `train.csv` / `val.csv` / `test.csv` |
 | 8 | `PYTHONPATH=. python3 -m amplexus.train --config config.yaml` | new checkpoint |
@@ -517,9 +517,27 @@ AMPlexus/
 
 | Component | Sequences | Labels | Negative-class quality |
 |---|---|---|---|
-| **AMP negatives** | 8,495 | `amp=0, cpp=-1, hemo=-1` | ⚠️ **Annotation-derived.** UniProt SwissProt, 10–60 aa, AMP keywords excluded, non-secreted, length-matched. A sequence is "non-antimicrobial" because nothing says it *is* — absence of evidence as evidence of absence. |
-| **CPP positives** | 1,346 | `amp=-1, cpp=1, hemo=-1` | ⚠️ **Weakest component.** CPPsite 3.0 has no negative class; 97.6 % of the constructed negatives are unannotated UniProt sequences. Read CPP head performance as a measure of *that* task. |
-| **Haemolytic set** | 2,221 (544 pos / 1,677 neg) | `amp=1, cpp=-1, hemo=0/1` | ✅ **Only head where both classes are measured.** Label derived from a number, not a keyword: `HC50 < 100 µM → 1`. A negative here means *tested and found safe*. |
+> **Pool size vs class size.** The figures below in *italics* are the pool files.
+> The **bold** figures are the classes as they exist in the corpus that trained
+> B2, counted 2026-12-11. They are not the same and the difference is not yet
+> fully traced. Quote the bold figures for anything about the model.
+
+| Component | Pool | **In the corpus** | Labels | Negative-class quality |
+|---|---|---|---|---|
+| **AMP positives** | *8,567* | **7,073** | `amp=1` | Annotation-driven: a database records it as an AMP. 6,627 are in both; 1,940 pool-only; 446 corpus-only. |
+| **AMP negatives** | *8,495* | **8,908** | `amp=0, cpp=0, hemo=0` | ⚠️ **Annotation-derived.** UniProt SwissProt, 10–60 aa, AMP keywords excluded, non-secreted, length-matched. A sequence is "non-antimicrobial" because nothing says it *is*. **All three label columns are `0`, not `-1`**, so these untested sequences also served as CPP and haemolysis negatives. The surplus over 8,495 is the synthetic subset below. |
+| **AMP negatives — synthetic** | — | **~427** | `amp=0, cpp=0, hemo=0` | Constructed, not downloaded: poly-X runs, dipeptide repeats and scrambled AMPs, added 2026-06-10 to remove a poly-Ser false positive. Declared here for the first time. |
+| **CPP positives** | *1,346* | **1,084** | `amp=-1, cpp=1, hemo=-1` | Experimentally validated uptake. 1,063 in both; 283 pool-only. |
+| **CPP negatives** | — | **8,909** | `cpp=0` | ⚠️ **Weakest component.** CPPsite 3.0 has no negative class. 8,479 of 8,909 (**95.17 %**) are unannotated UniProt sequences; 430 are of other origin. Read CPP head performance as a measure of *that* task. |
+| **Haemolytic positives** | *544 measured* | **453** | `hemo=1` | Measured: `HC50 < 100 µM`. 388 of the 453 trace to the measured table. |
+| **Haemolytic negatives** | *1,677 measured* | **10,769** | `hemo=0` | ⚠️ **Measured minority.** Only **1,509 of 10,769 (14.0 %)** were ever tested; the remaining 9,260 are the untested UniProt set carrying `hemo=0`. An earlier version of this README called this the only head measured on both sides. That is not true of this corpus. |
+
+**Correction.** The claim that the haemolytic set is the one component not
+relying on absence of annotation has been withdrawn. Every negative class in
+this corpus is annotation-derived, with a measured subset inside the haemolysis
+negatives. The envelope-discrimination result in §10 is the measured consequence
+of that weakness, and it is uniform across the three heads rather than specific
+to AMP.
 
 **The AMP negative-class weakness has a direct consequence**, quantified in §10: inside a cationic amphipathic envelope, the classifier has never been asked to discriminate — and does not.
 
@@ -532,11 +550,30 @@ cd-hit -i amplexus_training_unified.csv -o clustered_40pct.fasta -c 0.40 -n 2 -l
 python3 split_40pct_identity.py          # 70/15/15, cluster-stratified
 ```
 
-| Split | Total | AMP pos | AMP neg | CPP pos | Hemo pos | Clusters |
-|---|---|---|---|---|---|---|
-| TRAIN | 12,533 | 4,630 | 6,026 | 760 | 218 | ~2,076 |
-| VAL | 2,618 | 976 | 1,268 | 141 | 36 | ~447 |
-| TEST | 2,626 | 1,007 | 1,185 | 161 | 42 | ~447 |
+| Split | Total | AMP+ | AMP− | CPP+ | CPP− | Hemo+ | Hemo− |
+|---|---|---|---|---|---|---|---|
+| TRAIN | **13,478** | 5,206 | 6,062 | 853 | 6,062 | 326 | 7,468 |
+| VAL | **2,643** | 852 | 1,447 | 101 | 1,447 | 66 | 1,661 |
+| TEST | **2,792** | 1,015 | 1,399 | 130 | 1,400 | 61 | 1,640 |
+| **Total** | **18,913** | 7,073 | 8,908 | 1,084 | 8,909 | 453 | 10,769 |
+
+All six classes are listed, because a four-column version does not sum to the
+split totals: the masked rows account for the remainder. Counted 2026-12-11.
+
+### Build lineage — three corpora exist, only one trained B2
+
+| Build | Unified rows | Split | Status |
+|---|---|---|---|
+| Phase-5, June 2026 | 17,777 | 12,533 / 2,618 / 2,626 | **superseded**; no files remain |
+| v3, 2026-06-10 | **18,913** | **13,478 / 2,643 / 2,792** | **this is B2's corpus** |
+| 2026-06-12 | 21,239 | train_v3 / val_v3 / test_v3 | apparently abandoned; B2's residue cache holds 18,913 |
+
+The v3 rebuild added 427 synthetic hard negatives, 88 haemolysis positives
+recovered from the source file, 65 parsed from DRAMP's `general_amps.xlsx`, 4
+relabelled at 200 µM, 10 literature joint-labelled seeds and 22 AMP+CPP joint
+labels. Haemolysis positives went 296 → 453. 634 of the 1,136 added rows are
+not yet traced to a source. Earlier versions of this README published the
+Phase-5 figures; `docs/RESULTS_FROZEN.md` has carried the v3 figures throughout.
 
 **Clusters, not sequences, are assigned** — no test peptide has a ≥ 40 % identity neighbour in training. Total clusters: 2,970, average size **6.2 sequences**. That average is the evidence the split is doing real work.
 

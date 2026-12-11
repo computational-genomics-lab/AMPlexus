@@ -1,0 +1,152 @@
+{
+  "sources": {
+    "amplexus_v1_unified": {
+      "n": 18913,
+      "gabere_overlap": 1140,
+      "pct_of_gabere": 8.28
+    },
+    "dbaasp_mic32": {
+      "n": 7126,
+      "gabere_overlap": 547,
+      "pct_of_gabere": 3.97
+    },
+    "amplexus_training_b3gen.csv": {
+      "n": 22613,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "amplexus_training_b3gen_dedup90.csv": {
+      "n": 18099,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "amplexus_training_b3gen_dedup90_final.csv": {
+      "n": 19132,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "amplexus_training_b3gen_dedup90_v2.csv": {
+      "n": 18258,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "amplexus_training_b3gen_dedup90_v3.csv": {
+      "n": 19383,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "amplexus_training_b3gen_noleak.csv": {
+      "n": 22210,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "amplexus_training_b3gen_weighted.csv": {
+      "n": 22210,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "amplexus_training_unified.csv": {
+      "n": 18913,
+      "gabere_overlap": 1140,
+      "pct_of_gabere": 8.28
+    },
+    "amplexus_training_unified.fasta": {
+      "n": 18913,
+      "gabere_overlap": 1140,
+      "pct_of_gabere": 8.28
+    },
+    "amplexus_training_unified_backup.csv": {
+      "n": 17786,
+      "gabere_overlap": 1090,
+      "pct_of_gabere": 7.92
+    },
+    "amplexus_training_unified_v3.csv": {
+      "n": 18913,
+      "gabere_overlap": 1140,
+      "pct_of_gabere": 8.28
+    },
+    "b3_test.csv": {
+      "n": 3354,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "b3_train.csv": {
+      "n": 15583,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "b3_val.csv": {
+      "n": 3273,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "b3_val_matched.csv": {
+      "n": 2916,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "b3_val_novel.csv": {
+      "n": 357,
+      "gabere_overlap": 0,
+      "pct_of_gabere": 0.0
+    },
+    "test.csv": {
+      "n": 2792,
+      "gabere_overlap": 173,
+      "pct_of_gabere": 1.26
+    },
+    "test_v3.csv": {
+      "n": 2792,
+      "gabere_overlap": 173,
+      "pct_of_gabere": 1.26
+    },
+    "train.csv": {
+      "n": 13478,
+      "gabere_overlap": 803,
+      "pct_of_gabere": 5.83
+    },
+    "train_v3.csv": {
+      "n": 13478,
+      "gabere_overlap": 803,
+      "pct_of_gabere": 5.83
+    },
+    "val.csv": {
+      "n": 2643,
+      "gabere_overlap": 164,
+      "pct_of_gabere": 1.19
+    },
+    "val_v3.csv": {
+      "n": 2643,
+      "gabere_overlap": 164,
+      "pct_of_gabere": 1.19
+    },
+    "val_v3_matched.csv": {
+      "n": 1998,
+      "gabere_overlap": 140,
+      "pct_of_gabere": 1.02
+    },
+    "val_v3_novel.csv": {
+      "n": 645,
+      "gabere_overlap": 24,
+      "pct_of_gabere": 0.17
+    },
+    "val_v3_stratified.csv": {
+      "n": 2643,
+      "gabere_overlap": 164,
+      "pct_of_gabere": 1.19
+    },
+    "esm2_frozen_cache": {
+      "n": 39709,
+      "gabere_overlap": 13769,
+      "pct_of_gabere": 100.0
+    }
+  },
+  "leaked_label_counts": {
+    "1": 949,
+    "-1": 134,
+    "0": 57
+  },
+  "leaked_gabere_positive_headers": 1260,
+  "gabere_total": 13769,
+  "leak_total": 1260
+}

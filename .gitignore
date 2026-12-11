@@ -17,3 +17,8 @@ data/corpus_sequences/
 # Working scratch
 _archive/
 _scratch/
+*.pt
+__pycache__/
+*.pyc
+*.bak*
+*.pid

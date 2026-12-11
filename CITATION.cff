@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+title: "AMPlexus"
+abstract: "Multi-expert deep learning for antimicrobial peptide prediction and de novo candidate generation."
+authors:
+  - family-names: Das
+    given-names: Deepbendu
+    affiliation: "CSIR-Indian Institute of Chemical Biology, Kolkata"
+repository-code: "https://github.com/computational-genomics-lab/AMPlexus"
+license: TODO
+preferred-citation:
+  type: article
+  title: "TODO - manuscript title"
+  authors:
+    - family-names: Das
+      given-names: Deepbendu
+  year: 2026

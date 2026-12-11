@@ -1,0 +1,20 @@
+{
+  "n_clean": 12509,
+  "n_pos": 837,
+  "refs": {
+    "train_only": {
+      "ref_n": 13478,
+      "matched": 7691,
+      "matched_pos": 633,
+      "novel": 4818,
+      "novel_pos": 204
+    },
+    "unified_pool": {
+      "ref_n": 18913,
+      "matched": 8065,
+      "matched_pos": 653,
+      "novel": 4444,
+      "novel_pos": 184
+    }
+  }
+}

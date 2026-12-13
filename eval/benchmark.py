@@ -62,9 +62,14 @@ parser.add_argument("--gabere",      default=None,
 parser.add_argument("--mc_passes",   type=int, default=20,
                     help="Monte-Carlo dropout passes for uncertainty")
 parser.add_argument("--device",      default="cuda" if torch.cuda.is_available() else "cpu")
+parser.add_argument("--seed",        type=int, default=42,
+                    help="Seeds torch and numpy so MC-dropout is reproducible")
 parser.add_argument("--cache_path",  default="amplexus/data/esm2_residue_cache.pt",
                     help="B2 per-residue ESM-2 cache (built by build_residue_cache.py)")
 args = parser.parse_args()
+
+torch.manual_seed(args.seed)
+np.random.seed(args.seed)
 
 cfg = yaml.safe_load(open(args.config))
 print(f"\n{'='*60}")

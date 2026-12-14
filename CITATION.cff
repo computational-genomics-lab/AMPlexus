@@ -1,20 +1,22 @@
-
-git add .zenodo.json CITATION.cff
-git commit -m 'Add co-authors and licence to citation metadata'
-git pushcff-version: 1.2.0
+cff-version: 1.2.0
 message: "If you use this software or data, please cite the paper below."
 title: "AMPlexus"
 abstract: "Multi-expert deep learning for antimicrobial peptide prediction and de novo candidate generation."
 authors:
   - family-names: Das
     given-names: Deepbendu
-    affiliation: "CSIR-Indian Institute of Chemical Biology, Kolkata"
+    affiliation: "CSIR-Indian Institute of Chemical Biology, Kolkata, India"
+  - family-names: Tripathy
+    given-names: Sucheta
+    affiliation: "CSIR-Indian Institute of Chemical Biology, Kolkata, India"
 repository-code: "https://github.com/computational-genomics-lab/AMPlexus"
 license: MIT
 preferred-citation:
   type: article
-  title: "TODO - manuscript title"
+  title: "AMPlexus: multi-expert deep learning for antimicrobial peptide prediction and de novo candidate generation"
   authors:
     - family-names: Das
       given-names: Deepbendu
+    - family-names: Tripathy
+      given-names: Sucheta
   year: 2026

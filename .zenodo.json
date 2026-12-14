@@ -1,0 +1,39 @@
+{
+  "title": "AMPlexus: multi-expert deep learning for antimicrobial peptide prediction and de novo candidate generation \u2014 data and code",
+  "upload_type": "dataset",
+  "description": "Supplementary data and code for the AMPlexus manuscript. Contains the corpus label vectors and 40%-identity cluster-stratified splits with sequences replaced by SHA-256 prefixes, the synthetic hard-negative class, the generated candidate batches, the benchmark contamination audits, and the complete corpus-construction and evaluation pipeline. Source database records are not redistributed: DRAMP 4.0, DBAASP v3, APD6, CPPsite 3.0, HemoPI and Hemolytik 2.0 each carry their own licence. Rebuild the corpus with S5_code/ and verify against the published sequence hashes.",
+  "creators": [
+    {
+      "name": "Das, Deepbendu",
+      "affiliation": "CSIR-Indian Institute of Chemical Biology, Kolkata, India"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "antimicrobial peptides",
+    "deep learning",
+    "protein language models",
+    "benchmark contamination",
+    "peptide design",
+    "haemolysis",
+    "cell-penetrating peptides"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.21704606",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.25053878.v1",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/bioinformatics/btx526",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

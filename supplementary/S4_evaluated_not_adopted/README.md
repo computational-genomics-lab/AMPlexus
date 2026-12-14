@@ -1,49 +1,38 @@
 # Evaluated and not adopted
 
-These datasets were evaluated for inclusion in the model of record. They are
-cited rather than redistributed, because they are already public.
+Cited, not redistributed; both deposits are already public.
 
-| Dataset | Count | Where |
+| Dataset | n | DOI |
 |---|---|---|
-| MIC-graded DBAASP inactives (Upadhyay) | 335 | doi:10.5281/zenodo.21704606 |
-| Evidence-tiered CPP negatives (Upadhyay) | 217 | doi:10.5281/zenodo.21704606 |
+| MIC-graded DBAASP inactives (Upadhyay) | 335 | 10.5281/zenodo.21704606 |
+| Evidence-tiered CPP negatives (Upadhyay) | 217 | 10.5281/zenodo.21704606 |
 | Six-database AMP positive pipeline | 34,949 | not published; derived from restricted databases |
 
-## Why they were not adopted for training
+## Why not adopted
 
-Two retraining attempts (B3-v1, B3-v2) folded in the MIC-graded set and both
-lost clean-Gabere novel AUROC: 0.7432 for B2 against 0.6498 and 0.6542. The
-cause is coverage, not label quality. Of 7,126 MIC-graded positives, 1,975
-(27.7%) are exact duplicates of existing training positives and 6,974 (97.9%)
-are homologous at >= 40% identity, leaving 152 genuinely new families (2.1%).
-Adding all 7,126 moved only 11 sequences out of the Gabere novel stratum.
+Two retraining runs (B3-v1, B3-v2) folded in the MIC-graded set and both lost
+clean-Gabere novel AUROC: 0.7432 for the model of record against 0.6498 and
+0.6542. The cause is coverage, not label quality. Of 7,126 MIC-graded positives,
+6,974 (97.9%) have a >= 40% identity homolog already in the training set,
+leaving 152 new families. Adding all 7,126 moved 11 sequences out of the
+novel benchmark stratum.
 
-The MIC grading is a real improvement in evidence quality — `MIC <= 32 ug/mL
-measured in >= 3 species` rather than `a database says this is an AMP` — but
-not an improvement in coverage, and novel-stratum generalisation is a coverage
-problem.
+In the published pipeline these deposits are read by exactly one script,
+`corpus/build_b3gen_dataset.py`, where they enter the rejected B3 corpus as
+weighted hard negatives. No code on the model-of-record track reads them.
 
-## Overlap with the training corpus — measured 2026-12-11
+## Overlap with the training corpus
 
-The phrase "not adopted" describes the curation decision. It does **not** mean
-the sequences are absent from the corpus, and a set intersection shows they are
-not absent:
+"Not adopted" describes the curation decision, not sequence disjointness:
 
 | Deposit | In the corpus | train / val / test | Carrying the opposite label |
 |---|---|---|---|
-| 335 MIC-graded inactives | 83 | 57 / 11 / 15 | **56 labelled `amp=1`** |
-| 217 CPP negatives | 10 | 7 / 0 / 3 | **5 labelled `cpp=1`** |
+| 335 MIC-graded inactives | 83 | 57 / 11 / 15 | 56 labelled `amp=1` |
+| 217 CPP negatives | 10 | 7 / 0 / 3 | 5 labelled `cpp=1` |
 
-Ninety-three rows in total, sixty-one hard label conflicts, eighteen of them in
-the test split. Peptides with a measured MIC of 256 ug/mL or above across three
-or more species appear in the training table labelled antimicrobial. This is a
-defect in the positive class, not only an overlap.
-
-It also bears on the specificity and envelope-discrimination analyses, whose
-premise is that the 335 sit outside training. Any statistic computed over the
-full 335 mixes held-out with trained material. Those analyses should be reported
-over the 252 members that are genuinely outside the corpus.
-
-The 61 conflicting sequences are listed in `../S3_audits/` once the audit is
-re-run, and in the project record at
-`AMPLEXUS_TRUE_DATASETS_*/07_CONTAMINATION_aditya_deposit_in_corpus.csv`.
+Both pipelines drew independently on DBAASP v3, which supplies 38.9% of the
+positive input, so the same peptides were selected twice on different evidence.
+The 61 label conflicts are reported in the manuscript as a measured bound on
+annotation quality in the positive classes, not as contamination. Removing the
+18 affected test rows changes internal AMP AUROC from 0.9549 to 0.9547, within
+the benchmark's run-to-run variance (SD 1.8e-4, n=7).

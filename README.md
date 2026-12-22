@@ -368,7 +368,7 @@ The head is demoted from synthesis gate to **reported covariate**. HemoPI-2 is u
 | 1 | `merge_amp_pool.py` + `cd-hit -c 0.90 -n 5 -l 4` | `all_amp_positives_dedup90.fasta` — 8,567 |
 | 2 | `merge_cppsite3.py` | `cppsite3_dedup90.fasta` — 1,346 |
 | 3 | `download_uniprot_negatives.py` → `clean_negatives.py` | `uniprot_negatives_final.csv` — 8,495 |
-| 4 | `parse_hemolytik2.py` → `merge_hemolytic_sets.py` (HC50 < 100 µM rule) | `hemolytic_dedup90.csv` — 2,221 |
+| 4 | `parse_hemolytik2.py` → `merge_hemolytic_sets.py` | `hemolytic_dedup90.csv` — 2,221. **Mostly not HC50-derived**: 16 rows carry an explicit HC50; see `supplementary/README.md` |
 | 5 | `build_unified_dataset.py` | `amplexus_training_unified.csv` — **18,913** (see Build lineage below) |
 | 6 | **`exclude_benchmarks.py`** | Removes Gabere + CPP924 leakage — **do not skip** |
 | 7 | `cd-hit -c 0.40 -n 2 -l 4` → `split_40pct_identity.py` | `train.csv` / `val.csv` / `test.csv` |

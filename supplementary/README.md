@@ -46,16 +46,28 @@ record trained on the 18,913-row build; its residue cache holds 18,913 sequences
 ## Known limitations, stated
 
 - Every negative class is annotation-derived. The haemolysis negative class is
-  10,769 of which 1,509 (14.0%) carry a measured HC50; the remainder are
-  untested UniProt sequences carrying `hemolytic=0`.
+  10,769 of which 1,509 (14.0%) appear in the curated haemolysis table; the
+  remainder are untested UniProt sequences carrying `hemolytic=0`.
 - 56 members of the AMP positive class and 5 of the CPP positive class carry a
   measured value contradicting their annotation (S4).
-- `hemolytic_dedup90.csv` retains only sequence, label and source, so the
-  haemolysis label cannot be re-derived from the published file. Re-derive it by
-  rerunning `parse_dbaasp.py` and `parse_hemolytik2.py`, which both label
-  `HC50 < 100 µM` as haemolytic and `HC50 >= 100 µM` as not. Note that
-  `parse_hemolytik2.py` coerces a record stated as `HC50 > 100 µM` to exactly
-  100.0, so part of the negative class carries a lower bound rather than a
-  measured value.
+- **The haemolysis labels are mostly not HC50-derived.** Of the 2,221 rows in
+  `hemolytic_dedup90.csv`, only **16 carry an explicit numeric HC50**. The rest
+  are 910 DBAASP v3 records, 751 HemoPI sequences and 544 Hemolytik 2.0 records.
+  Membership in that table therefore means *assayed in some form*, not
+  *HC50 measured*, and the 1,509 figure above should be read that way.
+- The labelling rules, as implemented, are not a single HC50 threshold:
+  - `parse_dbaasp.py` routes 6,046 of 6,569 rows through a **single-point
+    percent-haemolysis heuristic** — `>= 50%` haemolysis at a concentration
+    `<= 100 µM` is positive, `< 10%` is negative, anything else is masked `-1`.
+    Only 10 rows reach its HC50/MHC branch, which uses a strict `< 100 µM`.
+    Note the inclusive `<=` in the percent branch: 114 rows at exactly
+    100.0 µM are labelled positive.
+  - `parse_hemolytik2.py` uses a strict `< 100 µM`, and coerces a record stated
+    as `HC50 > 100 µM` to exactly 100.0, so part of the negative class carries a
+    lower bound rather than a measurement.
+  - The `hc50_uM` column in `dbaasp_hemolytic_labeled.csv` is a misnomer: for
+    the percent-haemolysis rows it holds the assay concentration, not an HC50.
+  `hemolytic_dedup90.csv` retains only sequence, label and source, so none of
+  this is recoverable from the published file — rerun both parsers.
 - The internal benchmark used MC dropout without a seed until 2026-12-13;
   AMP AUROC is 0.9549 +/- 0.0002 (mean +/- SD, n=7, 50 passes).

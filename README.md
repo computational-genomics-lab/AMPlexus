@@ -364,6 +364,7 @@ The head is demoted from synthesis gate to **reported covariate**. HemoPI-2 is u
 
 | Step | Script | Output |
 |---|---|---|
+| 0 | `parse_dbaasp.py` | `dbaasp_amp_sequences.fasta` — 9,010 · `dbaasp_hemolytic_labeled.csv` — 6,569. **Run first**: steps 1 and 4 both read it |
 | 1 | `merge_amp_pool.py` + `cd-hit -c 0.90 -n 5 -l 4` | `all_amp_positives_dedup90.fasta` — 8,567 |
 | 2 | `merge_cppsite3.py` | `cppsite3_dedup90.fasta` — 1,346 |
 | 3 | `download_uniprot_negatives.py` → `clean_negatives.py` | `uniprot_negatives_final.csv` — 8,495 |
@@ -568,7 +569,9 @@ split totals: the masked rows account for the remainder. Counted 2026-12-11.
 | v3, 2026-06-10 | **18,913** | **13,478 / 2,643 / 2,792** | **this is B2's corpus** |
 | 2026-06-12 | 21,239 | train_v3 / val_v3 / test_v3 | apparently abandoned; B2's residue cache holds 18,913 |
 
-The v3 rebuild added 427 synthetic hard negatives, 88 haemolysis positives
+The v3 rebuild added 429 synthetic hard negatives (299 composition-matched
+shuffles, 100 single-residue runs, 30 period-2 repeats; enumerated in
+`supplementary/S1_data_we_created/synthetic_hard_negatives.csv`), 88 haemolysis positives
 recovered from the source file, 65 parsed from DRAMP's `general_amps.xlsx`, 4
 relabelled at 200 µM, 10 literature joint-labelled seeds and 22 AMP+CPP joint
 labels. Haemolysis positives went 296 → 453. 634 of the 1,136 added rows are

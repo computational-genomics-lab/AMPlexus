@@ -21,14 +21,19 @@ carries its own licence and none permit redistribution. Published here instead:
 the retrieval and cleaning scripts, and the exact per-database counts
 (23,161 input → 17,175 exact-unique → 8,567 after CD-HIT at 90% identity).
 Reproduce by downloading each source under its own terms and running
-`corpus/`, which now holds every script in the pipeline:
-`merge_amp_pool.py`, `merge_cppsite3.py`, `download_uniprot_negatives.py`,
-`clean_negatives.py`, `parse_hemolytik2.py`, `merge_hemolytic_sets.py`,
-`build_unified_dataset.py` and `split_40pct_identity.py`.
+`corpus/`, which holds every script in the pipeline, in order:
+`parse_dbaasp.py`, `merge_amp_pool.py`, `merge_cppsite3.py`,
+`download_uniprot_negatives.py`, `clean_negatives.py`, `parse_hemolytik2.py`,
+`merge_hemolytic_sets.py`, `build_unified_dataset.py` and
+`split_40pct_identity.py`.
+(`parse_dbaasp.py` must run first: it writes `dbaasp_amp_sequences.fasta` for
+the AMP pool and `dbaasp_hemolytic_labeled.csv`, which is the measured-HC50
+source that `merge_hemolytic_sets.py` reads as its first input. Without it the
+haemolysis classes cannot be rebuilt.)
 (`clean_amp_positive_UNUSED.py` is retained under that name deliberately: it
 belongs to a six-database pipeline that never trained the model of record.)
 
-Verify your rebuild against `supplementary/S2_labels_and_splits/`, which carries
+Verify your rebuild against `supplementary/S2_corpus_labels_and_splits/`, which carries
 every row's label vector and a truncated SHA-256 of its sequence. Matching
 hashes prove an identical corpus without any restricted record being
 redistributed.

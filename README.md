@@ -364,10 +364,11 @@ The head is demoted from synthesis gate to **reported covariate**. HemoPI-2 is u
 
 | Step | Script | Output |
 |---|---|---|
+| 0 | `parse_dbaasp.py` | `dbaasp_amp_sequences.fasta` — 9,010 · `dbaasp_hemolytic_labeled.csv` — 6,569. **Run first**: steps 1 and 4 both read it |
 | 1 | `merge_amp_pool.py` + `cd-hit -c 0.90 -n 5 -l 4` | `all_amp_positives_dedup90.fasta` — 8,567 |
 | 2 | `merge_cppsite3.py` | `cppsite3_dedup90.fasta` — 1,346 |
 | 3 | `download_uniprot_negatives.py` → `clean_negatives.py` | `uniprot_negatives_final.csv` — 8,495 |
-| 4 | `parse_hemolytik2.py` → `merge_hemolytic_sets.py` (HC50 < 100 µM rule) | `hemolytic_dedup90.csv` — 2,221 |
+| 4 | `parse_hemolytik2.py` → `merge_hemolytic_sets.py` | `hemolytic_dedup90.csv` — 2,221. **Mostly not HC50-derived**: 16 rows carry an explicit HC50; see `supplementary/README.md` |
 | 5 | `build_unified_dataset.py` | `amplexus_training_unified.csv` — **18,913** (see Build lineage below) |
 | 6 | **`exclude_benchmarks.py`** | Removes Gabere + CPP924 leakage — **do not skip** |
 | 7 | `cd-hit -c 0.40 -n 2 -l 4` → `split_40pct_identity.py` | `train.csv` / `val.csv` / `test.csv` |
@@ -525,10 +526,10 @@ AMPlexus/
 | Component | Pool | **In the corpus** | Labels | Negative-class quality |
 |---|---|---|---|---|
 | **AMP positives** | *8,567* | **7,073** | `amp=1` | Annotation-driven: a database records it as an AMP. 6,627 are in both; 1,940 pool-only; 446 corpus-only. |
-| **AMP negatives** | *8,495* | **8,908** | `amp=0, cpp=0, hemo=0` | ⚠️ **Annotation-derived.** UniProt SwissProt, 10–60 aa, AMP keywords excluded, non-secreted, length-matched. A sequence is "non-antimicrobial" because nothing says it *is*. **All three label columns are `0`, not `-1`**, so these untested sequences also served as CPP and haemolysis negatives. The surplus over 8,495 is the synthetic subset below. |
-| **AMP negatives — synthetic** | — | **~427** | `amp=0, cpp=0, hemo=0` | Constructed, not downloaded: poly-X runs, dipeptide repeats and scrambled AMPs, added 2026-06-10 to remove a poly-Ser false positive. Declared here for the first time. |
+| **AMP negatives** | *8,495* | **8,908** | `amp=0, cpp=0, hemo=0` | ⚠️ **Annotation-derived.** UniProt SwissProt, 10–60 aa, AMP keywords excluded, non-secreted, length-matched. A sequence is "non-antimicrobial" because nothing says it *is*. **All three label columns are `0`, not `-1`**, so these untested sequences also served as CPP and haemolysis negatives. Composition is **8,479 UniProt + 429 synthetic** (the subset below), not 8,495 + 413: 13 of the 8,495 pool rows never enter the corpus and 3 enter with a different label, one of them (`LNLKALLAVAKKIL`) as an AMP *positive*. |
+| **AMP negatives — synthetic** | — | **429** | `amp=0, cpp=0, hemo=0` | Constructed, not downloaded: poly-X runs, dipeptide repeats and scrambled AMPs, added 2026-06-10 to remove a poly-Ser false positive. Declared here for the first time. |
 | **CPP positives** | *1,346* | **1,084** | `amp=-1, cpp=1, hemo=-1` | Experimentally validated uptake. 1,063 in both; 283 pool-only. |
-| **CPP negatives** | — | **8,909** | `cpp=0` | ⚠️ **Weakest component.** CPPsite 3.0 has no negative class. 8,479 of 8,909 (**95.17 %**) are unannotated UniProt sequences; 430 are of other origin. Read CPP head performance as a measure of *that* task. |
+| **CPP negatives** | — | **8,909** | `cpp=0` | ⚠️ **Weakest component.** CPPsite 3.0 has no negative class. 8,479 of 8,909 (**95.17 %**) are unannotated UniProt sequences; of the other 430, 429 are the synthetic subset above and one is an AMP positive carrying a measured CPP negative. Read CPP head performance as a measure of *that* task. |
 | **Haemolytic positives** | *544 measured* | **453** | `hemo=1` | Measured: `HC50 < 100 µM`. 388 of the 453 trace to the measured table. |
 | **Haemolytic negatives** | *1,677 measured* | **10,769** | `hemo=0` | ⚠️ **Measured minority.** Only **1,509 of 10,769 (14.0 %)** were ever tested; the remaining 9,260 are the untested UniProt set carrying `hemo=0`. An earlier version of this README called this the only head measured on both sides. That is not true of this corpus. |
 
@@ -568,7 +569,9 @@ split totals: the masked rows account for the remainder. Counted 2026-12-11.
 | v3, 2026-06-10 | **18,913** | **13,478 / 2,643 / 2,792** | **this is B2's corpus** |
 | 2026-06-12 | 21,239 | train_v3 / val_v3 / test_v3 | apparently abandoned; B2's residue cache holds 18,913 |
 
-The v3 rebuild added 427 synthetic hard negatives, 88 haemolysis positives
+The v3 rebuild added 429 synthetic hard negatives (299 composition-matched
+shuffles, 100 single-residue runs, 30 period-2 repeats; enumerated in
+`supplementary/S1_data_we_created/synthetic_hard_negatives.csv`), 88 haemolysis positives
 recovered from the source file, 65 parsed from DRAMP's `general_amps.xlsx`, 4
 relabelled at 200 µM, 10 literature joint-labelled seeds and 22 AMP+CPP joint
 labels. Haemolysis positives went 296 → 453. 634 of the 1,136 added rows are

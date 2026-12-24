@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+#
+# AMPlexus v2 — block restricted sequence records from being committed.
+#
+# The training corpus is assembled from DRAMP 4.0, DBAASP v3, APD6, CPPsite 3.0,
+# HemoPI and Hemolytik 2.0. None of those permits redistribution. This repo
+# publishes label vectors with a SHA-256 of each sequence instead.
+#
+# Install:  git config core.hooksPath .githooks
+#
+set -euo pipefail
+
+ALLOWLIST_FILE=".sequence-allowlist"
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+
+fail=0
+while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    [ -f "$f" ] || continue
+
+    # Anything FASTA-shaped is refused outright, wherever it sits.
+    case "$f" in
+        *.fasta|*.fa|*.faa|*.fsa)
+            printf '  REFUSED  %s\n            FASTA files carry sequences; publish hashed labels instead.\n' "$f"
+            fail=1
+            continue
+            ;;
+    esac
+
+    case "$f" in
+        *.csv|*.tsv|*.txt) ;;
+        *) continue ;;
+    esac
+
+    # Explicitly cleared files pass.
+    if [ -f "$ALLOWLIST_FILE" ] && grep -qxF "$f" "$ALLOWLIST_FILE"; then
+        continue
+    fi
+
+    # Otherwise: refuse a file that carries a peptide-sequence column.
+    verdict=$(python3 -I - "$f" <<'PY'
+import csv, sys
+
+path = sys.argv[1]
+AA = set("ACDEFGHIKLMNPQRSTVWY")
+
+try:
+    with open(path, newline="", encoding="utf-8", errors="replace") as fh:
+        sample = fh.read(262144)
+except OSError:
+    print("skip"); raise SystemExit
+
+try:
+    delim = csv.Sniffer().sniff(sample.split("\n")[0] or ",", delimiters=",\t").delimiter
+except csv.Error:
+    delim = "\t" if path.endswith(".tsv") else ","
+
+rows = list(csv.reader(sample.splitlines(), delimiter=delim))
+if len(rows) < 2:
+    print("skip"); raise SystemExit
+
+header = [c.strip().lower() for c in rows[0]]
+# A hashed-label file is exactly what we want published.
+if any("sha256" in c or c in ("sequence_hash", "seq_hash") for c in header):
+    print("skip"); raise SystemExit
+
+idx = next((i for i, c in enumerate(header)
+            if c in ("sequence", "seq", "peptide", "peptide_sequence")), None)
+if idx is None:
+    print("skip"); raise SystemExit
+
+n = 0
+for r in rows[1:]:
+    if len(r) <= idx:
+        continue
+    v = r[idx].strip().upper()
+    if 5 <= len(v) <= 200 and v and set(v) <= AA:
+        n += 1
+
+print("sequences %d" % n if n >= 20 else "skip")
+PY
+)
+
+    if [ "${verdict#sequences}" != "$verdict" ]; then
+        printf '  REFUSED  %s\n            carries a peptide sequence column (%s rows).\n' "$f" "${verdict#sequences }"
+        fail=1
+    fi
+done <<< "$staged"
+
+if [ "$fail" -ne 0 ]; then
+    cat <<'MSG'
+
+Commit blocked: restricted sequence records.
+
+DRAMP 4.0, DBAASP v3, APD6, CPPsite 3.0, HemoPI and Hemolytik 2.0 do not permit
+redistribution. Publish label vectors with a sequence hash instead - see
+supplementary/S2_corpus_labels_and_splits/ for the form, and docs/DATA_AVAILABILITY.md for why.
+
+If this file really is cleared for release (our own synthetic data, UniProt
+CC-BY, or generated candidates), add its exact path to .sequence-allowlist and
+say in the commit message which licence clears it.
+
+MSG
+    exit 1
+fi
+
+exit 0
